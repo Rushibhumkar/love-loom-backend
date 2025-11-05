@@ -191,7 +191,7 @@ CREATE TABLE `quiz_question` (
   `question_text` TEXT NOT NULL,
   `question_category_id` VARCHAR(64) NOT NULL,
   `question_options` JSON NOT NULL,
-  `db_quiz_question` TEXT(20) NOT NULL DEFAULT 'english',
+  `db_quiz_question` TEXT(20) NOT NULL,
   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT `fk_question_category`
