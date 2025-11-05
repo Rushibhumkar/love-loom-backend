@@ -1,3 +1,5 @@
+### Cupid Flow 
+(Real time guessing game)
 ### Backend
 1. Clone the repository.
 2. Run `npm install` to install dependencies.
@@ -10,17 +12,24 @@
     NODE_PORT=5000
     API_PREFIX=/api/v1/
     JWT_SECRET=your_jwt_secret
+    JWT_REFRESH_EXPIRES_IN=30d
     JWT_EXPIRES_IN=7d
     ACCESS_LOGGING=false
     ERROR_LOGGING=false
+    NODEMAILER_EMAIL=
+    NODEMAILER_KEY=
+    GOOGLE_SECRET= # from Google Console
    ```
-4. Start the server using `npm start`.
+1. Start the server using `npm start`.
 
 ## API Endpoints
-- **Login**: `POST /api/v1/users/login`
-- **Get Books**: `GET /api/v1/books/?search=<query>`
-- **Get Books by Id**: `GET /api/v1/books/<bookID>`
-- **Add Book**: `POST /api/v1/books/`
+> **HOST:** `http://localhost:5000`
+<br> **SLUG:** `/api/v1/`
+
+- **Login**: `POST {{host}}{{slug}}/users/login`
+- **Get All Categories**: `GET {{host}}{{slug}}/quiz/get-categories`
+- **Get All Questions**: `GET {{host}}{{slug}}/quiz/get-questions`
+- **Get Questions By Category ID**: `GET {{host}}{{slug}}/quiz/get-questions/:categoryID`
 
 
 ## PROD Start Command for PM2
