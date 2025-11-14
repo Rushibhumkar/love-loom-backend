@@ -125,4 +125,26 @@ module.exports = {
       return { success: false, message: error };
     }
   },
+  saveSessionResult: async (data) => {
+    // data = { answer_sessionID, userID, partnerUserID, totalQuestions, correctGuesses }
+    const { answer_sessionID, userID, partnerUserID, totalQuestions, correctGuesses } = data;
+    try {
+      const sql = `
+        INSERT INTO db_quiz_session_result
+          (answer_sessionID, userID, partnerUserID, totalQuestions, correctGuesses, created_at)
+        VALUES (?, ?, ?, ?, ?, NOW())
+        ON DUPLICATE KEY UPDATE
+          partnerUserID = VALUES(partnerUserID),
+          totalQuestions = VALUES(totalQuestions),
+          correctGuesses = VALUES(correctGuesses),
+          created_at = NOW()
+      `;
+      const params = [answer_sessionID, userID, partnerUserID, totalQuestions, correctGuesses];
+      const res = await sqlQuery(sql, params);
+      return { success: true, data: res };
+    } catch (error) {
+      console.error('saveSessionResult error:', error);
+      return { success: false, message: String(error) };
+    }
+  },
 };

@@ -1,5 +1,5 @@
-const sql = require('../../Modules/sqlHandler');
-sqlQuery = sql.query;
+const { sqlQuery } = require('../../Modules/sqlHandler');
+// sqlQuery = sql.query;
 const moment = require('moment');
 const bcrypt = require('bcrypt');
 

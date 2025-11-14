@@ -319,7 +319,7 @@ const initializeSocket = (server) => {
       }
     });
 
-    socket.on('submit_guess', (payload, callback) => {
+    socket.on('submit_guess', async (payload, callback) => {
       /**
        * payload = { roomId, userID, guesses: [ { question_id, guessedAnswer } ] }
        * We'll compute score by comparing guessedAnswer with partner's actual answers present in room.answers (or DB cached arrays)
@@ -365,14 +365,33 @@ const initializeSocket = (server) => {
         // if both have submitted guesses, compute final and emit results
         const bothGuessed = (room.tempResults[hostId] && room.tempResults[guestId]);
         io.to(roomId).emit('guess_submitted', { userID, score });
-
         if (bothGuessed) {
           const hostScore = room.tempResults[hostId].score || 0;
           const guestScore = room.tempResults[guestId].score || 0;
           room.state = 'finished';
+
+          // compute totalQuestions dynamically: unique question ids across both players' answers if possible
+          const qSet = new Set();
+          (room.answers[hostId] || []).forEach(a => qSet.add(a.question_id));
+          (room.answers[guestId] || []).forEach(a => qSet.add(a.question_id));
+          const totalQuestions = qSet.size || 10; // fallback to 10 if not available
+
+          const resultsToSave = [
+            { answer_sessionID: room.sessionId, userID: hostId, partnerUserID: guestId, totalQuestions, correctGuesses: hostScore },
+            { answer_sessionID: room.sessionId, userID: guestId, partnerUserID: hostId, totalQuestions, correctGuesses: guestScore }
+          ];
+
+          // persist results (don't block final emit on DB failure, but log errors)
+          try {
+            await Promise.all(resultsToSave.map(r => quizUseCase.saveSessionResult(r)));
+          } catch (dbErr) {
+            console.error('Error saving session results:', dbErr);
+          }
+
+          // emit final result
           io.to(roomId).emit('final_result', {
-            host: { userID: hostId, name: room.host.name, score: hostScore },
-            guest: { userID: guestId, name: room.guest.name, score: guestScore }
+            host: { userID: hostId, name: room.host && room.host.name, score: hostScore },
+            guest: { userID: guestId, name: room.guest && room.guest.name, score: guestScore }
           });
         }
 
