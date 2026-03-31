@@ -1,13 +1,16 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 require('https').globalAgent.options.ca = require('ssl-root-cas').create();
+require('dotenv').config();
 
 const fs = require('fs');
 const path = require('path');
 const cors = require('cors');
 const app = express();
-const port = process.env.NODE_PORT || 5000;
+const port = process.env.NODE_PORT || 5050;
 const database = require('./Modules/config');
+database.connect && database.connect();
+
 const routes = require('./routes');
 var logger = require('morgan');
 app.use(bodyParser.urlencoded({ extended: false }));
@@ -109,6 +112,7 @@ module.exports = {
     initializeSocket(server);
 
     server.listen(port, () => {
+       console.log("🔥 New Deployment Loaded:", new Date().toISOString());
       console.log('\x1b[32m%s\x1b[0m', `Node environment started listening on port:${port}`);
     });
 

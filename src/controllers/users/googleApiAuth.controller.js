@@ -10,10 +10,11 @@ const Mail = require('../../Modules/email');
 const bcrypt = require('bcrypt');
 const { v4: uuidv4 } = require('uuid');
 const jwt = require('jsonwebtoken');
-
+require('dotenv').config();
 // ⚙️ Creds In future move to ENV
-const CLIENT_ID = '715055673513-j69r1emipult6kbovbv0t2da7ots0i03.apps.googleusercontent.com';
+const CLIENT_ID =process.env.GOOGLE_CLIENT_ID;
 const client = new OAuth2Client(CLIENT_ID);
+console.log('Loaded GOOGLE_CLIENT_ID:', process.env.GOOGLE_CLIENT_ID);
 
 // Function to save user image from URL to disk
 const saveImage = async (url, userId) => {
@@ -63,19 +64,39 @@ const insertNewUser = async (payload, imagePath) => {
     const userSurname = payload.family_name || '';
     const userID = uuidv4();
 
-    const query = `
-        INSERT INTO db_users (userID,userEmail, userFirstName, userSurname, profilePic, userPassword,userMeta)
-        VALUES (?, ?,?, ?, ?, ?, ?)
-    `;
-    const values = [
+const query = `
+    INSERT INTO db_users (
         userID,
-        payload.email,
+        userEmail,
         userFirstName,
         userSurname,
-        imagePath,
-        userHashedPassword,
-        JSON.stringify({ ...payload, imagePath: imagePath })
-    ];
+        profilePic,
+        userPassword,
+        userMeta,
+        userAddressLine1,
+        userAddressLine2,
+        userAddressPostcode,
+        userGender,
+        userPhone
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+`;
+
+const values = [
+    userID,
+    payload.email,
+    userFirstName,
+    userSurname,
+    imagePath,
+    userHashedPassword,
+    JSON.stringify({ ...payload, imagePath }),
+
+    // new empty values (to satisfy DB constraints)
+    '',
+    '',
+    '',
+    '',
+    ''
+];
 
     console.log("Sending Mail...");
     await Mail.send({
@@ -114,7 +135,7 @@ module.exports = (dependencies) => {
             const user = await userUseCase.getUserByUserEmail(payload.email);
             console.log("user", user);
 
-            if (user.length === 0 || !user.status) {
+            if (!user.status) {
                 let savedImage = '';
                 if (payload.picture) {
                     savedImage = await saveImage(payload.picture, payload.sub);

@@ -6,11 +6,10 @@ CREATE TABLE
         `userSurname` VARCHAR(100) NOT NULL,
         `userEmail` VARCHAR(50) NOT NULL,
         `userPassword` VARCHAR(255) NOT NULL,
-        `userPhone` VARCHAR(11) DEFAULT NULL,
-        `userAddressLine1` VARCHAR(255) NOT NULL,
-        `userAddressLine2` VARCHAR(255) NOT NULL,
-        `userAddressPostcode` VARCHAR(255) NOT NULL,
-        `userGender` VARCHAR(255) NOT NULL,
+        `userAddressLine1` VARCHAR(255) DEFAULT NULL,
+        `userAddressLine2` VARCHAR(255) DEFAULT NULL,
+        `userAddressPostcode` VARCHAR(255) DEFAULT NULL,
+        `userGender` VARCHAR(255) DEFAULT NULL,
         `userDateOfBirth` DATE DEFAULT NULL,
         `userRole` tinyint (11) NOT NULL DEFAULT 1,
         `userDateJoined` TIMESTAMP DEFAULT CURRENT_TIMESTAMP(),
@@ -200,9 +199,27 @@ CREATE TABLE `quiz_question` (
     ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- CREATE TABLE `quiz_answer` (
+--   `id` INT AUTO_INCREMENT PRIMARY KEY,
+--   `userID` INT NOT NULL,
+--   `answer_sessionID` VARCHAR(64) NOT NULL,
+--   `question_id` VARCHAR(64) NOT NULL,
+--   `answer` JSON NOT NULL,
+--   `answer_timestamp` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+--   `answer_metadata` JSON DEFAULT NULL,
+--   CONSTRAINT `fk_answer_user`
+--     FOREIGN KEY (`userID`)
+--     REFERENCES `db_users` (`userID`)
+--     ON DELETE CASCADE ON UPDATE CASCADE,
+--   CONSTRAINT `fk_answer_question`
+--     FOREIGN KEY (`question_id`)
+--     REFERENCES `quiz_question` (`question_id`)
+--     ON DELETE CASCADE ON UPDATE CASCADE
+-- ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE `quiz_answer` (
   `id` INT AUTO_INCREMENT PRIMARY KEY,
-  `userID` INT NOT NULL,
+  `userID` VARCHAR(100) NOT NULL,
   `answer_sessionID` VARCHAR(64) NOT NULL,
   `question_id` VARCHAR(64) NOT NULL,
   `answer` JSON NOT NULL,
@@ -217,6 +234,7 @@ CREATE TABLE `quiz_answer` (
     REFERENCES `quiz_question` (`question_id`)
     ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 
 CREATE INDEX `idx_category_id` ON `quiz_category`(`category_id`);
 CREATE INDEX `idx_question_category` ON `quiz_question`(`question_category_id`);
