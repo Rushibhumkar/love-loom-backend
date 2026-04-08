@@ -11,7 +11,7 @@ module.exports = {
       const createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
       const updatedAt = moment().format('YYYY-MM-DD HH:mm:ss');
       const result = await sqlQuery(
-        `INSERT INTO db_quiz_category (category_id, category_name, created_at, updated_at) VALUES (?, ?, ?, ?)`,
+        `INSERT INTO quiz_category (category_id, category_name, created_at, updated_at) VALUES (?, ?, ?, ?)`,
         [category_id, category_name, createdAt, updatedAt]
       );
       if (result) return { success: true, message: 'Catagory added successfully', data: { category_id, category_name, createdAt, updatedAt } };
@@ -24,7 +24,7 @@ module.exports = {
   getCategoryByID: async (data) => {
     const { category_id } = data;
     try {
-      const result = await sqlQuery(`SELECT * FROM db_quiz_category WHERE category_id = ?`, [category_id]);
+      const result = await sqlQuery(`SELECT * FROM quiz_category WHERE category_id = ?`, [category_id]);
       if (result) return { success: true, message: 'Catagory added successfully', data: result };
       return { success: false, message: 'Something went wrong', data: [] };
     } catch (error) {
@@ -36,8 +36,8 @@ module.exports = {
     const { search, page, limit } = data;
     try {
       const offset = (page - 1) * limit;
-      const result = await sqlQuery(`SELECT * FROM db_quiz_category WHERE category_name LIKE ? LIMIT ? OFFSET ?`, [`%${search}%`, limit, offset]);
-      const totalCount = await sqlQuery(`SELECT count(1) as count FROM db_quiz_category WHERE category_name LIKE ?`, [`%${search}%`]);
+      const result = await sqlQuery(`SELECT * FROM quiz_category WHERE category_name LIKE ? LIMIT ? OFFSET ?`, [`%${search}%`, limit, offset]);
+      const totalCount = await sqlQuery(`SELECT count(1) as count FROM quiz_category WHERE category_name LIKE ?`, [`%${search}%`]);
 
       if (result) return { success: true, message: 'Catagory added successfully', data: { categories: result, totalCount: totalCount[0].count } };
       return { success: false, message: 'Something went wrong', data: [] };
@@ -55,7 +55,7 @@ module.exports = {
       const updatedAt = moment().format('YYYY-MM-DD HH:mm:ss');
       const language = question_language.toLowerCase();
       const result = await sqlQuery(
-        `INSERT INTO db_quiz_question (question_id, question_text, question_category_id, question_options,question_language, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO quiz_question (question_id, question_text, question_category_id, question_options,question_language, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
         [question_id, question_text, question_category_id, JSON.stringify(question_options), language, createdAt, updatedAt]
       );
       if (result) return { success: true, message: 'Question added successfully', data: { question_id, question_text, question_category_id, question_options, question_language: language, createdAt, updatedAt } };
@@ -69,8 +69,8 @@ module.exports = {
     const { search, page, limit } = data;
     try {
       const offset = (page - 1) * limit;
-      const result = await sqlQuery(`SELECT * FROM db_quiz_question WHERE question_text LIKE ? LIMIT ? OFFSET ?`, [`%${search}%`, limit, offset]);
-      const totalCount = await sqlQuery(`SELECT count(1) as count FROM db_quiz_question WHERE question_text LIKE ?`, [`%${search}%`]);
+      const result = await sqlQuery(`SELECT * FROM quiz_question WHERE question_text LIKE ? LIMIT ? OFFSET ?`, [`%${search}%`, limit, offset]);
+      const totalCount = await sqlQuery(`SELECT count(1) as count FROM quiz_question WHERE question_text LIKE ?`, [`%${search}%`]);
 
       if (result) return { success: true, message: 'Question added successfully', data: { questions: result, totalCount: totalCount[0].count } };
       return { success: false, message: 'Something went wrong', data: [] };
@@ -83,8 +83,8 @@ module.exports = {
     const { category_id, page, limit } = data;
     try {
       const offset = (page - 1) * limit;
-      const result = await sqlQuery(`SELECT * FROM db_quiz_question WHERE question_category_id = ? LIMIT ? OFFSET ?`, [category_id, limit, offset]);
-      const totalCount = await sqlQuery(`SELECT count(1) as count FROM db_quiz_question WHERE question_category_id = ?`, [category_id]);
+      const result = await sqlQuery(`SELECT * FROM quiz_question WHERE question_category_id = ? LIMIT ? OFFSET ?`, [category_id, limit, offset]);
+      const totalCount = await sqlQuery(`SELECT count(1) as count FROM quiz_question WHERE question_category_id = ?`, [category_id]);
 
       if (result) return { success: true, message: 'Question added successfully', data: { questions: result, totalCount: totalCount[0].count } };
       return { success: false, message: 'Something went wrong', data: [] };
@@ -104,7 +104,7 @@ module.exports = {
     }
     try {
       const result = await sqlQuery(
-        `INSERT INTO db_quiz_answer (userID, answer_sessionID, question_id, answer, answer_timestamp, answer_metadata) VALUES (?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO quiz_answer (userID, answer_sessionID, question_id, answer, answer_timestamp, answer_metadata) VALUES (?, ?, ?, ?, ?, ?)`,
         [userID, answer_sessionID, question_id, answer, answer_timestamp, JSON.stringify(answer_metadata)]
       );
       if (result) return { success: true, message: 'Answer added successfully', data: { userID, answer_sessionID, question_id, answer, answer_timestamp, answer_metadata } };
@@ -117,7 +117,7 @@ module.exports = {
   getAnswerBySessionAndUserID: async (data) => {
     const { userID, answer_sessionID } = data;
     try {
-      const result = await sqlQuery(`SELECT * FROM db_quiz_answer WHERE userID = ? AND answer_sessionID = ?`, [userID, answer_sessionID]);
+      const result = await sqlQuery(`SELECT * FROM quiz_answer WHERE userID = ? AND answer_sessionID = ?`, [userID, answer_sessionID]);
       if (result) return { success: true, message: 'Answer added successfully', data: result };
       return { success: false, message: 'Something went wrong', data: [] };
     } catch (error) {
