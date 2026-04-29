@@ -68,17 +68,34 @@ module.exports = (dependencies) => {
 
         const response = await userUseCase.addUser(dataStore);
 
-        if (sendMail) {
-          console.log("Sending Mail...");
-          await Mail.send({
-            userEmail: userEmail,
-            subject: 'Welcome to Blush! 🎉',
-            body: 'Hello ' + userFirstName + ' ' + userSurname + ',<br><br>Welcome to Blush! 🎉<br><br>You can now log in to your account using the following credentials:<br><br>Email: <strong>' + userEmail + '</strong><br>Password: <strong>' + userPassword + '</strong>',
-            mailerType: 1
-          });
-          console.log('User Created with Creds :', userEmail, userPassword);
+  if (sendMail) {
+  console.log("📧 Sending Welcome Mail...");
 
-        }
+  await Mail.send({
+    userEmail: userEmail,
+    subject: '💖 Welcome to LoveLoom - Let the Fun Begin!',
+    body:
+      'Hey ' + userFirstName + ' ' + userSurname + ' 👋💞<br><br>' +
+
+      'Welcome to <strong>LoveLoom</strong> — where couples connect, play, and create unforgettable memories together 🎉💕<br><br>' +
+
+      '✨ Your account has been created successfully.<br><br>' +
+
+      '🔐 <strong>Login Credentials:</strong><br><br>' +
+
+      '📧 Email: <strong>' + userEmail + '</strong><br>' +
+      '🔑 Password: <strong>' + userPassword + '</strong><br><br>' +
+
+      '🎮 Start exploring fun couple games, spin challenges, and exciting bonding moments with your partner 💘<br><br>' +
+
+      '💌 Thanks for joining LoveLoom.<br>' +
+      'Wishing you love, laughter & beautiful memories together ❤️✨',
+      
+    mailerType: 1
+  });
+
+  console.log('✅ User Created with Credentials :', userEmail, userPassword);
+}
 
         res.send({ status: true, msg: 'success', content: response });
       }

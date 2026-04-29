@@ -38,37 +38,62 @@ module.exports = {
         }
       }
 
-      const mailOptions = {
-        from: mailerType == 1 ? 'noreply@Blush <lincpaysolution+noreply@gmail.com>' : 'noreply@Blush <taskmanagement@iceweb.in>',
-        to: receiverEmail.toString().trim(),
-        subject: subject || '📩 Message from Blush',
-        headers: {
-          'List-Unsubscribe': '<mailto:unsubscribe@iceweb.in>, <https://iceweb.in/unsubscribe>'
-        },
-        html: `
-          <div style="font-family: Arial, sans-serif; background: #f6f6f6; padding: 30px;">
-            <table width="100%" style="max-width: 600px; margin: auto; background: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-              <tr>
-                <td style="background: #0d6efd; padding: 20px; color: white; text-align: center;">
-                  <h1 style="margin: 0; font-size: 24px;">Welcome To Blush</h1>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding: 30px;">
-                  <h2 style="margin-top: 0;">${subject || 'You’ve Got a New Message'}</h2>
-                  <p style="font-size: 16px; color: #333333; line-height: 1.5;">
-                    ${body || 'Here is the content of your message.'}
-                  </p>
-                </td>
-              </tr>
-              <tr>
-                <td style="background: #f0f0f0; padding: 20px; text-align: center; font-size: 12px; color: #999;">
-                  &copy; ${new Date().getFullYear()} Blush by iceweb.in. All rights reserved.
-                </td>
-              </tr>
-            </table>
-          </div>`
-      };
+const mailOptions = {
+  from: mailerType == 1
+    ? 'LoveLoom 💖 <lincpaysolution+noreply@gmail.com>'
+    : 'LoveLoom 💌 <taskmanagement@iceweb.in>',
+
+  to: receiverEmail.toString().trim(),
+
+  subject: subject || '💌 A Special Message from LoveLoom',
+
+  headers: {
+    'List-Unsubscribe':
+      '<mailto:unsubscribe@iceweb.in>, <https://iceweb.in/unsubscribe>'
+  },
+
+  html: `
+    <div style="font-family: Arial, sans-serif; background: #fff5f8; padding: 30px;">
+      <table width="100%" style="max-width: 600px; margin: auto; background: #ffffff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,0.08);">
+        
+        <tr>
+          <td style="background: linear-gradient(90deg, #ff5fa2, #ff85c2); padding: 25px; color: white; text-align: center;">
+            <h1 style="margin: 0; font-size: 30px;">💖 LoveLoom 💖</h1>
+            <p style="margin-top: 8px; font-size: 14px;">
+              Connect • Chat • Love
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding: 35px;">
+            <h2 style="margin-top: 0; color: #ff4f93;">
+              ${subject || '✨ You’ve Got Something Special!'}
+            </h2>
+
+            <p style="font-size: 16px; color: #444; line-height: 1.8;">
+              ${body || 'Welcome to LoveLoom 💕'}
+            </p>
+
+            <div style="margin-top: 30px; text-align: center;">
+              <p style="font-size: 15px; color: #777;">
+                💞 Thank you for being part of LoveLoom 💞
+              </p>
+            </div>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="background: #fff0f5; padding: 20px; text-align: center; font-size: 12px; color: #999;">
+            © ${new Date().getFullYear()} LoveLoom by iceweb.in ❤️ <br/>
+            Made with love for couples around the world 🌍💕
+          </td>
+        </tr>
+
+      </table>
+    </div>
+  `
+};
       transporter.sendMail(mailOptions, function (error, info) {
         if (error) {
           console.log(error);

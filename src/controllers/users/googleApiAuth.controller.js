@@ -99,12 +99,30 @@ const values = [
 ];
 
     console.log("Sending Mail...");
-    await Mail.send({
-        userEmail: userEmail,
-        subject: 'Welcome to Blush! 🎉',
-        body: 'Hello ' + userFirstName + ' ' + userSurname + ',<br><br>Welcome to Blush! 🎉<br><br>You can now log in to your account using the following credentials:<br><br>Email: <strong>' + userEmail + '</strong><br>Password: <strong>' + userPassword + '</strong>',
-        mailerType: 1
-    });
+await Mail.send({
+  userEmail: userEmail,
+
+  subject: '💖 Welcome to LoveLoom – Let the Fun Begin!',
+
+  body:
+    'Hey ' + userFirstName + ' ' + userSurname + ' 👋💕<br><br>' +
+
+    'Welcome to <strong>LoveLoom</strong> — where couples connect, play fun games, and create beautiful memories together 💞🎉<br><br>' +
+
+    '✨ Your account has been created successfully.<br><br>' +
+
+    '🔐 <strong>Your Login Credentials:</strong><br><br>' +
+
+    '📧 Email: <strong>' + userEmail + '</strong><br>' +
+    '🔑 Password: <strong>' + userPassword + '</strong><br><br>' +
+
+    '🎮 Start exploring exciting couple activities, spin challenges, fun conversations, and bonding moments with your partner 💘<br><br>' +
+
+    '💌 Thank you for joining LoveLoom.<br>' +
+    'Wishing you endless love, laughter & unforgettable moments together ❤️✨',
+
+  mailerType: 1
+});
     console.log('User Created with Creds :', userEmail, userPassword);
 
 

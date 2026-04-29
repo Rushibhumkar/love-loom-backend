@@ -1,6 +1,9 @@
-### Cupid Flow 
+### Love Loom
+
 (Real time guessing game)
+
 ### Backend
+
 1. Clone the repository.
 2. Run `npm install` to install dependencies.
 3. Create a `.env` file and add the following:
@@ -20,17 +23,18 @@
     NODEMAILER_KEY=
     GOOGLE_SECRET= # from Google Console
    ```
-1. Start the server using `npm start`.
+4. Start the server using `npm start`.
 
 ## API Endpoints
+
 > **HOST:** `http://localhost:5000`
-<br> **SLUG:** `/api/v1/`
+> <br> **SLUG:** `/api/v1/`
 
 - **Login**: `POST {{host}}{{slug}}/users/login`
 - **Get All Categories**: `GET {{host}}{{slug}}/quiz/get-categories`
 - **Get All Questions**: `GET {{host}}{{slug}}/quiz/get-questions`
 - **Get Questions By Category ID**: `GET {{host}}{{slug}}/quiz/get-questions/:categoryID`
 
-
 ## PROD Start Command for PM2
-```pm2 start npm --name "datingApp" -- run server```
+
+`pm2 start npm --name "datingApp" -- run server`

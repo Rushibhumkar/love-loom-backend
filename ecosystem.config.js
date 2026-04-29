@@ -1,7 +1,7 @@
 module.exports = {
   apps: [
     {
-      name: 'cupidFlow',
+      name: 'loveLoom',
       script: 'index.js',  // Entry point for the app
       instances: 'max',    // Scale the app to the number of CPU cores
       exec_mode: 'cluster', // Cluster mode for scaling
